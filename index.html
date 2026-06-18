@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Home Salary Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Take Home Salary Calculator</h1>
+        <p>Know your actual in-hand salary after tax & deductions</p>
+    </header>
+
+    <div class="card">
+
+        <div class="mode-toggle">
+            <button id="takeHomeMode" class="active">Calculate Take Home</button>
+            <button id="requiredSalaryMode">Calculate Required Salary</button>
+        </div>
+
+        <div class="input-section">
+
+            <div id="salaryInputGroup">
+                <label>Annual Fixed Salary (₹)</label>
+                <input type="number" id="annualSalary" placeholder="6000000">
+            </div>
+
+            <div id="takeHomeInputGroup" style="display:none;">
+                <label>Desired Monthly Take Home (₹)</label>
+                <input type="number" id="desiredTakeHome" placeholder="500000">
+            </div>
+
+            <button id="calculateBtn">Calculate</button>
+
+            <div class="presets">
+                <button class="preset" data-value="3000000">30 LPA</button>
+                <button class="preset" data-value="5000000">50 LPA</button>
+                <button class="preset" data-value="7500000">75 LPA</button>
+                <button class="preset" data-value="10000000">1 Cr</button>
+            </div>
+
+        </div>
+
+        <details>
+            <summary>Advanced Settings</summary>
+
+            <div class="advanced-grid">
+
+                <label>
+                    Employer PF Included in CTC
+                    <select id="employerPFIncluded">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </label>
+
+                <label>
+                    Employee PF %
+                    <input type="number" id="pfPercent" value="12">
+                </label>
+
+                <label>
+                    Professional Tax (Yearly)
+                    <input type="number" id="professionalTax" value="2400">
+                </label>
+
+                <label>
+                    Monthly Bonus
+                    <input type="number" id="monthlyBonus" value="0">
+                </label>
+
+                <label>
+                    Annual Bonus
+                    <input type="number" id="annualBonus" value="0">
+                </label>
+
+            </div>
+
+        </details>
+
+    </div>
+
+    <div id="results" class="results hidden">
+
+        <div class="view-toggle">
+            <button id="monthlyView" class="active">Monthly</button>
+            <button id="yearlyView">Yearly</button>
+        </div>
+
+        <div class="primary-card">
+            <h2 id="primaryTitle">Monthly Take Home</h2>
+            <div id="primaryValue">₹0</div>
+        </div>
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+                <h4>Income Tax</h4>
+                <p id="taxValue">₹0</p>
+            </div>
+
+            <div class="summary-card">
+                <h4>Employee PF</h4>
+                <p id="employeePFValue">₹0</p>
+            </div>
+
+            <div class="summary-card">
+                <h4>Employer PF</h4>
+                <p id="employerPFValue">₹0</p>
+            </div>
+
+            <div class="summary-card">
+                <h4>Effective Tax Rate</h4>
+                <p id="taxRateValue">0%</p>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Salary Breakdown</h3>
+
+            <div class="bar-row">
+                <span>Take Home</span>
+                <div class="bar">
+                    <div id="takeHomeBar"></div>
+                </div>
+            </div>
+
+            <div class="bar-row">
+                <span>Tax</span>
+                <div class="bar">
+                    <div id="taxBar"></div>
+                </div>
+            </div>
+
+            <div class="bar-row">
+                <span>PF</span>
+                <div class="bar">
+                    <div id="pfBar"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Detailed Breakdown</h3>
+
+            <table>
+                <tbody id="breakdownTable"></tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
